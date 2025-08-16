@@ -1,0 +1,61 @@
+.logs-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction:column;
+  flex-wrap: wrap;
+}
+
+.logs-title {
+  margin-bottom: 20px;
+  color: #ffff;
+  align-self: center;
+}
+
+.loading-text,
+.error-text,
+.no-logs {
+  text-align: center;
+  font-size: 16px;
+  color: #555;
+}
+
+.logs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.log-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  width: 280px;
+  padding: 15px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.log-date {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.log-details p {
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.log-details strong {
+  color: #333;
+}

@@ -1,24 +1,31 @@
-import logo from './logo.svg';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Login from "./components/Login";
+import Signup from "./components/Signup";
+import UserDetails from "./components/UserDetails";
+import ProtectedRoute from "./components/ProtectedRoute";
 import './App.css';
+import PublicRoute from "./components/PublicRoute";
+import StandupForm from "./components/StandupForm";
+import LogsList from "./components/LogsList";
+import EditLog from "./components/EditLog";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<PublicRoute/>}>
+          <Route path="/login" element={<Login/>} />
+        <Route path="/signup" element={<Signup />} />
+        </Route>
+        {/* Protected routes wrapper */}
+        <Route element={<ProtectedRoute />}>
+        <Route path="/" element={<StandupForm />} />
+        <Route path="/logs" element={<LogsList />} />
+        <Route path="/edit-log/:logId" element={<EditLog />} />
+        <Route path="/userdetails" element={<UserDetails />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
