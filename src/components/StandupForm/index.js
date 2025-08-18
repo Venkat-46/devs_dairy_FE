@@ -15,6 +15,7 @@ const userId=localStorage.getItem("userId")
   const [blocker, setBlocker] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const token=Cookies.get("jwt_token");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,8 +24,11 @@ const userId=localStorage.getItem("userId")
     try {
       setLoading(true);
       const response = await fetch(`http://localhost:3001/userlogs/${userId}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+       method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`  
+        },
         body: JSON.stringify({
           date: today,
           yesterday,

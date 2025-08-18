@@ -3,9 +3,12 @@ import { Link, useNavigate } from "react-router-dom";
 import Cookies from "js-cookie";
 import "./index.css";
 import Profile from "../UserProfile";
+import NotificationBell from "../NotificationBell";
 
 const Header = () => {
+  
   const navigate = useNavigate();
+  const userId = localStorage.getItem("userId");
 
   const handleLogout = () => {
     Cookies.remove("jwt_token");
@@ -27,6 +30,7 @@ const Header = () => {
         <Link to="/logs" className="nav-link">
           Logs
         </Link>
+         {userId && <NotificationBell userId={userId} />}
         <Profile /> 
         <button className="logout-btn" onClick={handleLogout}>
           Logout

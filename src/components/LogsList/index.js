@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Pencil, Trash2 } from "lucide-react"; // edit + delete icons
 import "./index.css";
 import Loader from "../Loader";
+import Cookies from "js-cookie";
 
 const LogsList = () => {
   const [logs, setLogs] = useState([]);
@@ -11,13 +12,20 @@ const LogsList = () => {
   const navigate = useNavigate();
 
   const userId = localStorage.getItem("userId");
+  const token = Cookies.get("jwt_token"); 
 
   useEffect(() => {
     if (!userId) return;
 
     const fetchLogs = async () => {
       try {
-        const res = await fetch(`http://localhost:3001/userlogs/${userId}`);
+        const res = await fetch(`http://localhost:3001/userlogs/${userId}`,  {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`
+    }
+  });
         const data = await res.json();
 
         if (res.ok) {
@@ -33,7 +41,7 @@ const LogsList = () => {
     };
 
     fetchLogs();
-  }, [userId]);
+  }, [userId,token]);
 
   // Handle Delete
   const handleDelete = async (logId) => {
@@ -41,7 +49,13 @@ const LogsList = () => {
       setLoading(true)
       const res = await fetch(
         `http://localhost:3001/userlogs/delete/${userId}/${logId}`,
-        { method: "DELETE" }
+         {
+        method: "DELETE",
+       headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`
+    }
+  }
       );
 
       const data = await res.json();

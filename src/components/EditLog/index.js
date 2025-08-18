@@ -2,11 +2,13 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "./index.css";
 import Loader from "../Loader";
+import Cookies from "js-cookie";
 
 const EditLog = () => {
   const { logId } = useParams();
   const userId = localStorage.getItem("userId");
   const navigate = useNavigate();
+   const token = Cookies.get("jwt_token"); 
 
   const [formData, setFormData] = useState({
     date: "",
@@ -19,7 +21,15 @@ const EditLog = () => {
   useEffect(() => {
     const fetchLog = async () => {
       try {
-        const res = await fetch(`http://localhost:3001/userlogs/${userId}/${logId}`);
+        const res = await fetch(`http://localhost:3001/userlogs/${userId}/${logId}`,
+            {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`
+    }
+  }
+        );
         const data = await res.json();
 
         if (res.ok) {
@@ -35,7 +45,7 @@ const EditLog = () => {
     };
 
     fetchLog();
-  }, [logId, userId]);
+  }, [logId, userId,token]);
 
   //  Handle Input
   const handleChange = (e) => {
@@ -48,11 +58,12 @@ const EditLog = () => {
 
     try {
     setLoading(true);
-      const res = await fetch(`http://localhost:3001/userlogs/update/${userId}/${logId}`, {
+      const res = await fetch(`http://localhost:3001/userlogs/update/${userId}/${logId}`,   {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+    }});
 
       const data = await res.json();
 

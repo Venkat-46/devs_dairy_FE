@@ -1,0 +1,126 @@
+/* Notification bell button */
+.notification-bell {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 22px;
+  margin-right: 20px;
+  color: white;
+}
+
+.notification-bell .count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: red;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+}
+
+/* Dropdown list */
+.notification-dropdown {
+  position: absolute;
+  right: 10px;
+  top: 45px;
+  width: 320px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: #89e97e;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid #ddd;
+  font-weight: bold;
+  background: #ffaa00;
+}
+
+.mark-all-btn {
+  font-size: 12px;
+  padding: 3px 8px;
+  border: none;
+  background: #0d6efd;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.mark-all-btn:hover {
+  background: #0b5ed7;
+}
+
+/* Notification item */
+/* Notification item layout */
+.notification-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.2s ease;
+}
+
+.notification-item:hover {
+  background-color: #13f152;
+  cursor: pointer;
+}
+
+.notification-item.unread {
+  background-color: #fc6a6a;
+}
+
+/* Left side text */
+.notification-text {
+    font-size: 15px;
+     font-weight: 700;
+  flex: 1;
+}
+
+/* Time */
+.notification-time {
+  display: block;
+  font-size: 14px;
+  color: rgb(255, 255, 255);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* Status labels */
+.status-label.unread {
+  color: #500906;
+  font-weight: bolder;
+}
+.status-label.read {
+  color: #035e18;
+  font-weight: bolder;
+}
+
+.delete-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  color: #888;
+  margin-left: 8px;
+  transition: color 0.2s ease;
+}
+.delete-btn:hover {
+  color: #d9534f;
+}

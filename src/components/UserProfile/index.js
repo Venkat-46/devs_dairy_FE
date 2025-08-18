@@ -1,17 +1,27 @@
 import React, { useState, useEffect } from "react";
 import { CgProfile } from "react-icons/cg";
 import "./index.css";
-
+import Cookies from "js-cookie";
 const Profile = () => {
   const [user, setUser] = useState(null);
   const [showDropdown, setShowDropdown] = useState(false);
 
   const userId = localStorage.getItem("userId");
+  const token=Cookies.get("jwt_token");
+
 
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const res = await fetch(`http://localhost:3001/users/${userId}`);
+        const res = await fetch(`http://localhost:3001/users/${userId}`,
+          {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`
+    }
+  }
+        );
         const data = await res.json();
         if (res.ok) {
           setUser(data);
@@ -22,7 +32,7 @@ const Profile = () => {
     };
 
     if (userId) fetchUser();
-  }, [userId]);
+  }, [userId,token]);
 
   return (
     <div
