@@ -7,7 +7,7 @@ const UserDetails = () => {
   const token = Cookies.get("jwt_token");
 
   const getUserDetails = useCallback(async () => {
-    const response = await fetch("http://localhost:3001/users", {
+    const response = await fetch("https://devs-dairy-be.vercel.app/users", {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

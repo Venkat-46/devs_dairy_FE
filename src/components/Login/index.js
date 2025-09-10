@@ -29,7 +29,7 @@ const Login =(props)=>{
     setLoading(true)
 
     try {
-      const response = await fetch("http://localhost:3001/login/", {
+      const response = await fetch("https://devs-dairy-be.vercel.app/login/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password ,role}),

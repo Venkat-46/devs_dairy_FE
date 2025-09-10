@@ -23,7 +23,7 @@ const userId=localStorage.getItem("userId")
 
     try {
       setLoading(true);
-      const response = await fetch(`http://localhost:3001/userlogs/${userId}`, {
+      const response = await fetch(`https://devs-dairy-be.vercel.app/userlogs/${userId}`, {
        method: "POST",
         headers: {
           "Content-Type": "application/json",

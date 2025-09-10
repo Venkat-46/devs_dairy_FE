@@ -13,7 +13,7 @@ const Profile = () => {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const res = await fetch(`http://localhost:3001/users/${userId}`,
+        const res = await fetch(`https://devs-dairy-be.vercel.app/users/${userId}`,
           {
     method: "GET",
     headers: {

@@ -19,7 +19,7 @@ const LogsList = () => {
 
     const fetchLogs = async () => {
       try {
-        const res = await fetch(`http://localhost:3001/userlogs/${userId}`,  {
+        const res = await fetch(`https://devs-dairy-be.vercel.app/userlogs/${userId}`,  {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
