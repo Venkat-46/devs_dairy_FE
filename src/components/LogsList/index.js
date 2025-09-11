@@ -48,7 +48,7 @@ const LogsList = () => {
     try {
       setLoading(true)
       const res = await fetch(
-        `http://localhost:3001/userlogs/delete/${userId}/${logId}`,
+        `https://devs-dairy-be.vercel.app/userlogs/delete/${userId}/${logId}`,
          {
         method: "DELETE",
        headers: {

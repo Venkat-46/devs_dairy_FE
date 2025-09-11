@@ -21,7 +21,7 @@ const EditLog = () => {
   useEffect(() => {
     const fetchLog = async () => {
       try {
-        const res = await fetch(`http://localhost:3001/userlogs/${userId}/${logId}`,
+        const res = await fetch(`https://devs-dairy-be.vercel.app/userlogs/${userId}/${logId}`,
             {
     method: "GET",
     headers: {
