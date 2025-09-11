@@ -58,7 +58,7 @@ const EditLog = () => {
 
     try {
     setLoading(true);
-      const res = await fetch(`http://localhost:3001/userlogs/update/${userId}/${logId}`,   {
+      const res = await fetch(`https://devs-dairy-be.vercel.app/userlogs/update/${userId}/${logId}`,   {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
